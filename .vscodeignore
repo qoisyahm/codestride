@@ -1,3 +1,4 @@
-*.vsix
-.git/**
-.gitignore
+.vscode/**
+.github/**
+**/*.vsix
+**/*.zip

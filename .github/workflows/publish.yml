@@ -1,0 +1,32 @@
+# Publishes to the VS Code Marketplace and Open VSX whenever you publish a GitHub Release.
+# One-time setup:
+#   1. VS Code Marketplace: on https://marketplace.visualstudio.com/manage open your publisher →
+#      Trusted Publishing → add this repo (qoisyahm/codestride) and workflow file publish.yml.
+#   2. Open VSX: add a repository secret named OVSX_PAT (Settings → Secrets and variables → Actions).
+name: Publish extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # needed for Marketplace Trusted Publishing (OIDC)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Package
+        run: npx --yes @vscode/vsce package --no-dependencies -o codestride.vsix
+      - name: Publish to VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --no-dependencies --packagePath codestride.vsix --oidc
+      - name: Publish to Open VSX (Antigravity, Cursor, Windsurf, VSCodium)
+        run: npx --yes ovsx publish codestride.vsix -p "$OVSX_PAT"
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}

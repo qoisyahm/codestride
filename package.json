@@ -1,14 +1,10 @@
 {
   "name": "codestride",
-  "displayName": "CodeStride \u2014 Strava for Coding",
-  "description": "Hit Record, code, hit Stop \u2014 get a Strava-style recap of lines written, coding time, languages and errors to share on your story.",
+  "displayName": "CodeStride — Strava for Coding",
+  "description": "Hit Record, code, hit Stop — get a Strava-style recap of lines written, coding time, languages and errors to share on your story.",
   "version": "0.2.0",
-  "publisher": "qoisy",
+  "publisher": "qoisyahm",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/qoisyahm/codestride.git"
-  },
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -82,7 +78,7 @@
           "type": "number",
           "default": 5,
           "minimum": 1,
-          "description": "Used only for the language breakdown: time on a language stops counting after this many idle minutes. The card's Time is always Record\u2192Stop minus pauses."
+          "description": "Used only for the language breakdown: time on a language stops counting after this many idle minutes. The card's Time is always Record→Stop minus pauses."
         },
         "codestride.errorMinPersistSeconds": {
           "type": "number",
@@ -129,5 +125,18 @@
   "extensionKind": [
     "ui",
     "workspace"
-  ]
+  ],
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qoisyahm/codestride.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qoisyahm/codestride/issues"
+  },
+  "homepage": "https://github.com/qoisyahm/codestride#readme",
+  "galleryBanner": {
+    "color": "#0c0c0e",
+    "theme": "dark"
+  }
 }
