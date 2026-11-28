@@ -1,4 +1,4 @@
-﻿# CodeStride: Strava buat ngoding
+# CodeStride: Strava buat ngoding
 
 Klik **Record**, ngoding, klik **Stop**. CodeStride langsung bikin kartu recap ala Strava yang siap dipasang di story Instagram/TikTok. Jalan di VS Code, Antigravity, Cursor, Windsurf, dan editor turunan VS Code lainnya.
 
