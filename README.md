@@ -50,13 +50,22 @@ Recording lama bisa dibuka lagi lewat dropdown **Recording** di panel atau comma
 
 ## Install
 
-### 1. Download file extension
+### Dari Marketplace (paling gampang)
+
+- **VS Code**: buka panel **Extensions** (`Ctrl+Shift+X`), cari **CodeStride**, klik **Install**. Atau buka langsung [halaman Marketplace-nya](https://marketplace.visualstudio.com/items?itemName=qoisyahm.codestride).
+- Lewat terminal: `code --install-extension qoisyahm.codestride`
+
+### Install manual dari file .vsix
+
+Buat Cursor, Windsurf, Antigravity, atau kalau nggak bisa akses Marketplace.
+
+#### 1. Download file extension
 
 Download [`codestride.vsix`](https://github.com/qoisyahm/codestride/raw/main/codestride.vsix) dari repo ini.
 
 > Kalau browser nyimpen filenya jadi `codestride.vsix.zip`, hapus `.zip` di belakangnya. **Jangan di-extract.**
 
-### 2. Pasang di editor
+#### 2. Pasang di editor
 
 **Lewat menu (VS Code, Cursor, Windsurf, Antigravity):**
 
