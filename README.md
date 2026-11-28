@@ -1,4 +1,4 @@
-# CodeStride: Strava buat ngoding
+﻿# CodeStride: Strava buat ngoding
 
 Klik **Record**, ngoding, klik **Stop**. CodeStride langsung bikin kartu recap ala Strava yang siap dipasang di story Instagram/TikTok. Jalan di VS Code, Antigravity, Cursor, Windsurf, dan editor turunan VS Code lainnya.
 
@@ -52,9 +52,9 @@ Recording lama bisa dibuka lagi lewat dropdown **Recording** di panel atau comma
 
 ### 1. Download file extension
 
-Download [`codestride-0.2.0.vsix`](https://github.com/qoisyahm/codestride/raw/main/codestride-0.2.0.vsix) dari repo ini.
+Download [`codestride.vsix`](https://github.com/qoisyahm/codestride/raw/main/codestride.vsix) dari repo ini.
 
-> Kalau browser nyimpen filenya jadi `codestride-0.2.0.vsix.zip`, hapus `.zip` di belakangnya. **Jangan di-extract.**
+> Kalau browser nyimpen filenya jadi `codestride.vsix.zip`, hapus `.zip` di belakangnya. **Jangan di-extract.**
 
 ### 2. Pasang di editor
 
@@ -62,14 +62,14 @@ Download [`codestride-0.2.0.vsix`](https://github.com/qoisyahm/codestride/raw/ma
 
 1. Buka panel **Extensions** (`Ctrl+Shift+X`, Mac: `Cmd+Shift+X`).
 2. Klik menu `⋯` di pojok kanan atas panel → **Install from VSIX…**
-3. Pilih file `codestride-0.2.0.vsix`.
+3. Pilih file `codestride.vsix`.
 4. Kalau diminta, klik **Reload**. Tombol **⏺ Record** bakal muncul di status bar kiri bawah.
 
 **Lewat terminal:**
 
 ```bash
-code --install-extension codestride-0.2.0.vsix      # VS Code
-cursor --install-extension codestride-0.2.0.vsix    # Cursor
+code --install-extension codestride.vsix      # VS Code
+cursor --install-extension codestride.vsix    # Cursor
 ```
 
 **Dari source (buat development):**
@@ -91,7 +91,7 @@ Panel Extensions → cari **CodeStride** → **Uninstall**.
 ### Bikin ulang file .vsix
 
 ```bash
-npx @vscode/vsce package
+npx @vscode/vsce package -o codestride.vsix
 ```
 
 ## Privasi
