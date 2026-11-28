@@ -1,0 +1,133 @@
+{
+  "name": "codestride",
+  "displayName": "CodeStride \u2014 Strava for Coding",
+  "description": "Hit Record, code, hit Stop \u2014 get a Strava-style recap of lines written, coding time, languages and errors to share on your story.",
+  "version": "0.2.0",
+  "publisher": "qoisy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qoisyahm/codestride.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "time tracking",
+    "productivity",
+    "stats",
+    "strava",
+    "wakatime",
+    "recap"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codestride.startRecording",
+        "title": "Start Recording",
+        "category": "CodeStride",
+        "icon": "$(record)"
+      },
+      {
+        "command": "codestride.pauseRecording",
+        "title": "Pause Recording",
+        "category": "CodeStride",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "codestride.resumeRecording",
+        "title": "Resume Recording",
+        "category": "CodeStride",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "codestride.stopRecording",
+        "title": "Stop Recording & Show Recap",
+        "category": "CodeStride",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "codestride.showRecap",
+        "title": "Show Recap Card",
+        "category": "CodeStride"
+      },
+      {
+        "command": "codestride.discardRecording",
+        "title": "Discard Current Recording",
+        "category": "CodeStride"
+      },
+      {
+        "command": "codestride.clearHistory",
+        "title": "Clear All Recordings",
+        "category": "CodeStride"
+      }
+    ],
+    "configuration": {
+      "title": "CodeStride",
+      "properties": {
+        "codestride.displayName": {
+          "type": "string",
+          "default": "",
+          "description": "Name or @handle shown on the recap card."
+        },
+        "codestride.idleThresholdMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Used only for the language breakdown: time on a language stops counting after this many idle minutes. The card's Time is always Record\u2192Stop minus pauses."
+        },
+        "codestride.errorMinPersistSeconds": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "description": "An error only counts if it stays for at least this many seconds (filters out red squiggles that flash while you're still typing)."
+        },
+        "codestride.ignoredLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "log",
+            "Log",
+            "scminput",
+            "git-commit",
+            "git-rebase"
+          ],
+          "description": "Language IDs that are not tracked."
+        },
+        "codestride.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the live session counter in the status bar."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "codestride.startRecording",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "!codestride.recording"
+      },
+      {
+        "command": "codestride.stopRecording",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "codestride.recording"
+      }
+    ]
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ]
+}

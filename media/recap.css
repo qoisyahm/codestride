@@ -1,0 +1,49 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  color: var(--vscode-foreground, #ddd);
+  background: var(--vscode-editor-background, #1e1e1e);
+}
+.app { display: flex; gap: 24px; padding: 20px; min-height: 100vh; }
+.controls { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
+.controls h1 { font-size: 18px; margin: 0 0 4px; letter-spacing: .08em; text-transform: uppercase; color: #ff5a1f; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; opacity: .9; }
+label.check { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; }
+fieldset { border: 1px solid var(--vscode-widget-border, #444); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; margin: 0; }
+select, input[type=text] {
+  font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 4px;
+  color: var(--vscode-input-foreground, inherit);
+  background: var(--vscode-input-background, #2a2a2a);
+  border: 1px solid var(--vscode-input-border, #555);
+}
+.buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+button {
+  font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--vscode-button-border, transparent);
+  color: var(--vscode-button-secondaryForeground, #fff);
+  background: var(--vscode-button-secondaryBackground, #3a3d41);
+}
+button.primary { background: #ff5a1f; color: #fff; font-weight: 600; }
+button:hover { filter: brightness(1.1); }
+.msg { font-size: 12px; min-height: 1.4em; opacity: .8; margin: 0; }
+.preview { flex: 1; display: flex; align-items: flex-start; justify-content: center; }
+canvas {
+  max-width: 100%; max-height: calc(100vh - 40px); height: auto; border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45);
+  background-image: linear-gradient(45deg, #8884 25%, transparent 25%), linear-gradient(-45deg, #8884 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #8884 75%), linear-gradient(-45deg, transparent 75%, #8884 75%);
+  background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+@media (max-width: 720px) { .app { flex-direction: column; } .controls { width: 100%; } }
+legend { font-size: 11px; opacity: .7; padding: 0 4px; }
+.seg { display: flex; border: 1px solid var(--vscode-widget-border, #555); border-radius: 6px; overflow: hidden; }
+.seg button { flex: 1; border: 0; border-radius: 0; padding: 7px 4px; font-size: 12px; background: transparent; color: inherit; }
+.seg button + button { border-left: 1px solid var(--vscode-widget-border, #555); }
+.seg button.on { background: #ff5a1f; color: #fff; font-weight: 600; }
+.seg.disabled { opacity: .35; pointer-events: none; }
+.qrbox { background: #fff; color: #111; border-radius: 10px; padding: 12px; text-align: center; }
+.qrbox img { width: 100%; image-rendering: pixelated; }
+.qrbox p { font-size: 12px; margin: 6px 0; }
+.qrbox code { font-size: 10px; word-break: break-all; opacity: .7; }
